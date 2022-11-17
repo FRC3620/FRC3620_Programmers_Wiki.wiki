@@ -1,10 +1,10 @@
 # Things You Really Need to Know Everyday
-* _**[[Things to do in every work session]]**_
-* [[Coding Standards]]
-* If you need to add a control to the driver or operator control, check and change the [wiki](./2020_Controller) **first**.
-* If you need to add a hardware item (input, motor contoller, etc), check and change the [wiki](./2020_Wiring)  **first**.
-* [[Adding a Subsystem]]
-* [[Adding a Command]]
+* _**[Things to do in every work session](./Things-to-do-in-every-work-session.md)**_
+* [Coding Standards](./Coding-Standards.md)
+* If you need to add a control to the driver or operator control, check and change the [wiki](./2022_Controller.md) **first**.
+* If you need to add a hardware item (input, motor contoller, etc), check and change the [wiki](./2022_Wiring.md)  **first**.
+* [Adding a Subsystem](./Adding-a-Subsystem.md)
+* [Adding a Command](./Adding-a-Command.md)
 
 # Things You Should Read Once so you can come back to it
 * [Top Java Software Errors: 50 Common Java Errors and How to Avoid Them](https://stackify.com/top-java-software-errors/)
@@ -16,6 +16,7 @@
 * Average Joes' Code
     * [Training Robot Code](https://github.com/FRC3620/FRC3620_2019_Doug_TrainingRobot_VSCode)
     * [2019 Code](https://github.com/FRC3620/FRC3620_2019_BFR)
+    * [2020-2021 Code](https://github.com/FRC3620/FRC3620_2020_GalacticSenate)
 * FIRST and Vendor Documentation
     * _**[The WPILIB API documentation](http://first.wpi.edu/FRC/roborio/release/docs/java/)**_
     * CTRE TalonSRX information

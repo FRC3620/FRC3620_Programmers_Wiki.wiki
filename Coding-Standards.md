@@ -4,7 +4,7 @@
 * Variables and method names start with lower case, then are camelcased (`turnOffLaser`).
 * Subsystems’ class name should end with “Subsystem”.
 * Commands’ class name  should end with “Command”.
-* Command names should be unambiguous (“MoveElevatorUpCommand” is better than “MoveUpCommand”).
+* Command names should be unambiguous (`MoveElevatorUpCommand` is better than `MoveUpCommand`).
 
 # Code structure
 * Put methods in your subsystems to access the hardware, and give them meaningful names (`runIntakeMotor`, `isBallInIntake`). Use those methods from your commands. If you are manipulating a WPIlib actuator or sensor from a command (`motorController.set`), something is wrong…
