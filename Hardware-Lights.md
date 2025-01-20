@@ -190,9 +190,9 @@
 
 ## Spark MAX
 
-![](SparkMAX.png)
+![](HardwareLights/SparkMAX.png)
 
 ## Talon FX (Falcon 500)
 
-![](TalonSRXandFalcon500.png)
+![](HardwareLights/TalonSRXandFalcon500.png)
 
