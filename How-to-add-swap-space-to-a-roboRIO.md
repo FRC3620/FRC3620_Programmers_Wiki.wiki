@@ -2,7 +2,7 @@
 
 This only need to be done once for a thumb drive, unless the drive is reformatted.
 
-1. Connect to roboRIO with putty as user 'admin'. <text color=red>There is no password.</text>
+1. Use putty to connect to the roboRIO (address 172.11.22.1 if connected via USB, 10.36.20.2 if connected via wireless or Ethernet). The userid is 'admin', and there is no password.
 
 2. Insert the thumb drive you will use as swap space in the roboRIO. **All contents of the thumb drive will be destroyed.**
 Doug recommends using the low profile black thumb drives for swap files, and saving the red ones for log files.
@@ -108,4 +108,67 @@ admin@roboRIO-3620-FRC:~# <u>swapon -s</u>
 Filename                                Type            Size    Used    Priority
 /dev/sda1                               partition       3998716 0       -2
 admin@roboRIO-3620-FRC:~#
+</pre>
+
+# Changing the startup scripts on the roboRIO
+
+This needs to be redone if swap space is necessary, and the roboRIO has been reformatted since the last time the scripts were changed.
+
+1. Use putty to connect to the roboRIO (address 172.11.22.1 if connected via USB, 10.36.20.2 if connected via wireless or Ethernet). The userid is 'admin', and there is no password.
+
+2. Create the addswap.sh. You can copy-and-paste from here; right clicking in putty does a paste.
+
+<pre>
+admin@roboRIO-3620-FRC:~# <u>cat &gt; /etc/init.d/addswap.sh
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          swap
+# Required-Start:    udev
+# Required-Stop:
+# Default-Start:     S
+# Default-Stop:
+# Short-Description: Add swap space
+# Description:
+### END INIT INFO
+
+[ -x /sbin/swapon ] && swapon --summary
+echo "Adding Swap"
+[ -x /sbin/swapon ] && swapon --verbose /dev/sda1
+[ -x /sbin/swapon ] && swapon --summary
+
+: exit 0
+&lt;control-d&gt;</u>
+admin@roboRIO-3620-FRC:~# 
+</pre> 
+
+3. Make the script executable.
+
+<pre>
+admin@roboRIO-3620-FRC:~# <u>update-rc.d addswap.sh defaults</u>
+ Adding system startup for /etc/init.d/addswap.sh.
+admin@roboRIO-3620-FRC:~#
+</pre>
+
+4. Reboot the roboRIO (using the reset button).
+
+5. Wait for the roboRIO to reboot.
+
+6. Use putty to connect again to the roboRIO (address 172.11.22.1 if connected via USB, 10.36.20.2 if connected via wireless or Ethernet). The userid is 'admin', and there is no password. Issue a `swapon -s` command to confirm that there is swap. If none, get a mentor.
+
+<pre>
+login as: <u>admin</u>
+Pre-authentication banner message from server:
+| NI Linux Real-Time (run mode)
+|
+| Log in with your NI-Auth credentials.
+|
+End of banner message from server
+admin@roboRIO-3620-FRC:~# <u>swapon -s</u>
+Filename                                Type            Size    Used    Priority
+/dev/sda1                               partition       3998716 0       -2
+admin@roboRIO-3620-FRC:~#
+</pre>
+
+
+<pre>
 </pre>
