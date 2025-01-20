@@ -190,9 +190,9 @@
 
 ## Spark MAX
 
-!()[SparkMAX.png]
+![](SparkMAX.png)
 
 ## Talon FX (Falcon 500)
 
-!()[TalonSRXandFalcon500.png]
+![](TalonSRXandFalcon500.png)
 
