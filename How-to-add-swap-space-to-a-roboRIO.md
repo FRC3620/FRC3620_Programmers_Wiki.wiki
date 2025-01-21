@@ -144,16 +144,23 @@ admin@roboRIO-3620-FRC:~#
 3. Make the script executable.
 
 <pre>
+admin@roboRIO-3620-FRC:~# <u>chmod +x /etc/init.d/addswap.sh</u>
+admin@roboRIO-3620-FRC:~#
+</pre>
+
+4. Set the system up to run the script when the system is started.
+
+<pre>
 admin@roboRIO-3620-FRC:~# <u>update-rc.d addswap.sh defaults</u>
  Adding system startup for /etc/init.d/addswap.sh.
 admin@roboRIO-3620-FRC:~#
 </pre>
 
-4. Reboot the roboRIO (using the reset button).
+5. Reboot the roboRIO (using the reset button).
 
-5. Wait for the roboRIO to reboot.
+6. Wait for the roboRIO to reboot.
 
-6. Use putty to connect again to the roboRIO (address 172.11.22.1 if connected via USB, 10.36.20.2 if connected via wireless or Ethernet). The userid is 'admin', and there is no password. Issue a `swapon -s` command to confirm that there is swap. If none, get a mentor.
+7. Use putty to connect again to the roboRIO (address 172.11.22.1 if connected via USB, 10.36.20.2 if connected via wireless or Ethernet). The userid is 'admin', and there is no password. Issue a `swapon -s` command to confirm that there is swap. If none, get a mentor.
 
 <pre>
 login as: <u>admin</u>
